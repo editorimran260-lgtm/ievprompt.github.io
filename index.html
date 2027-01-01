@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#edf5ef">
+<meta name="description" content="IEV Prompt - Discover premium AI prompts and editing files.">
+<title>IEV Prompt</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg:#edf5ef;
+    --text:#263f35;
+    --sub:#81938a;
+    --green:#31966e;
+    --shadow:0 8px 30px rgba(43,92,68,.075);
+    --ease:cubic-bezier(.22,1,.36,1);
+    --ease-soft:cubic-bezier(.4,0,.2,1);
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Outfit',sans-serif;
+    -webkit-tap-highlight-color:transparent;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+    min-height:100vh;
+    background:var(--bg);
+    color:var(--text);
+    padding:0 12px 110px;
+    overflow-x:hidden;
+}
+
+button,input {font:inherit;cursor:pointer;}
+a {color:inherit;text-decoration:none;}
+
+.app {
+    width:100%;
+    max-width:470px;
+    margin:auto;
+    position:relative;
+    z-index:2;
+}
+
+/* ---------- Keyframes ---------- */
+
+@keyframes fadeUp {
+    from {opacity:0;transform:translate3d(0,16px,0);}
+    to   {opacity:1;transform:translate3d(0,0,0);}
+}
+@keyframes fadeDown {
+    from {opacity:0;transform:translate3d(0,-14px,0);}
+    to   {opacity:1;transform:translate3d(0,0,0);}
+}
+@keyframes fadeIn {
+    from {opacity:0;}
+    to   {opacity:1;}
+}
+@keyframes pageIn {
+    from {opacity:0;transform:translate3d(0,14px,0) scale(.99);}
+    to   {opacity:1;transform:translate3d(0,0,0) scale(1);}
+}
+@keyframes navIn {
+    from {opacity:0;transform:translate3d(-50%,40px,0);}
+    to   {opacity:1;transform:translate3d(-50%,0,0);}
+}
+@keyframes floatLogo {
+    0%,100% {transform:translateY(0);}
+    50%     {transform:translateY(-2px);}
+}
+@keyframes ripple {
+    to {transform:scale(4);opacity:0;}
+}
+@keyframes shine {
+    from {transform:translateX(-120%) skewX(-20deg);}
+    to   {transform:translateX(220%) skewX(-20deg);}
+}
+@keyframes pulseDot {
+    0%,100% {transform:scale(1);opacity:.9;}
+    50%     {transform:scale(1.35);opacity:.45;}
+}
+@keyframes iconNudge {
+    0%,100% {transform:translateX(0);}
+    50%     {transform:translateX(3px);}
+}
+
+/* ---------- Navbar ---------- */
+
+.navbar {
+    position:sticky;
+    top:0;
+    z-index:100;
+    width:calc(100% + 24px);
+    margin-left:-12px;
+    padding:12px 14px;
+    animation:fadeDown .7s var(--ease) both;
+}
+
+.brand-card {
+    width:100%;
+    min-height:62px;
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:9px 17px;
+    border-radius:50px;
+    background:rgba(255,255,255,.6);
+    backdrop-filter:blur(30px) saturate(180%);
+    -webkit-backdrop-filter:blur(30px) saturate(180%);
+    border:1px solid rgba(255,255,255,.9);
+    box-shadow:0 7px 25px rgba(43,92,68,.07),
+               inset 0 1px 2px rgba(255,255,255,.95);
+    transition:transform .45s var(--ease), box-shadow .45s var(--ease);
+}
+
+.brand-card:hover {
+    transform:translateY(-1px);
+    box-shadow:0 10px 30px rgba(43,92,68,.1),
+               inset 0 1px 2px rgba(255,255,255,.95);
+}
+
+.brand-card:active {transform:scale(.98);}
+
+.brand-logo {
+    width:43px;
+    height:43px;
+    flex-shrink:0;
+    border-radius:50%;
+    overflow:hidden;
+    background:#dcebe1;
+    border:2px solid rgba(255,255,255,.95);
+    box-shadow:0 3px 12px rgba(43,92,68,.13);
+    animation:floatLogo 4s ease-in-out infinite;
+}
+
+.brand-logo img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+.brand-name {
+    font-size:21px;
+    font-weight:900;
+    letter-spacing:-.6px;
+    white-space:nowrap;
+}
+
+.brand-name span {color:var(--green);}
+
+/* ---------- Telegram card ---------- */
+
+.telegram-card {
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:14px 17px;
+    border-radius:21px;
+    background:linear-gradient(120deg,rgba(255,255,255,.94),rgba(226,244,233,.88));
+    border:1px solid rgba(255,255,255,.98);
+    box-shadow:0 8px 24px rgba(43,92,68,.07),
+               inset 0 1px 2px white;
+    margin:18px 0 15px;
+    transition:transform .45s var(--ease), box-shadow .45s var(--ease);
+    animation:fadeUp .6s var(--ease) .08s both;
+}
+
+.telegram-card:hover {
+    transform:translateY(-2px);
+    box-shadow:0 12px 30px rgba(43,92,68,.11),
+               inset 0 1px 2px white;
+}
+
+.telegram-card:active {transform:scale(.98);}
+
+.telegram-icon {
+    width:43px;
+    height:43px;
+    flex-shrink:0;
+    display:grid;
+    place-items:center;
+    border-radius:15px;
+    background:linear-gradient(145deg,#46b8a0,#248b78);
+    color:white;
+    box-shadow:0 5px 13px rgba(36,139,120,.22);
+    transition:transform .5s var(--ease);
+}
+
+.telegram-card:hover .telegram-icon {transform:rotate(-8deg) scale(1.06);}
+
+.telegram-icon svg {width:24px;height:24px;}
+
+.telegram-info {flex:1;min-width:0;}
+
+.telegram-title {
+    font-size:15px;
+    font-weight:800;
+}
+
+.telegram-subtitle {
+    font-size:11px;
+    color:var(--sub);
+    margin-top:2px;
+}
+
+/* ---------- Search ---------- */
+
+.search-wrap {
+    position:relative;
+    width:100%;
+    margin-bottom:20px;
+    animation:fadeUp .6s var(--ease) .15s both;
+}
+
+.search-wrap svg {
+    position:absolute;
+    left:19px;
+    top:50%;
+    transform:translateY(-50%);
+    width:20px;
+    height:20px;
+    color:#8da398;
+    pointer-events:none;
+    transition:color .3s var(--ease-soft);
+}
+
+.search-input {
+    width:100%;
+    height:55px;
+    border-radius:50px;
+    outline:none;
+    border:1.5px solid rgba(255,255,255,.95);
+    background:rgba(255,255,255,.78);
+    padding:0 48px;
+    color:var(--text);
+    font-size:14px;
+    font-weight:500;
+    box-shadow:0 7px 24px rgba(43,92,68,.055),
+               inset 0 1px 2px rgba(255,255,255,.9);
+    transition:border-color .35s var(--ease-soft),
+               box-shadow .35s var(--ease-soft),
+               background .35s var(--ease-soft);
+}
+
+.search-input::placeholder {color:#9aaba2;transition:opacity .3s;}
+
+.search-input:focus {
+    border-color:rgba(49,150,110,.45);
+    background:rgba(255,255,255,.95);
+    box-shadow:0 5px 22px rgba(49,150,110,.13);
+}
+
+.search-input:focus::placeholder {opacity:.5;}
+
+.search-wrap:focus-within svg {color:var(--green);}
+
+/* ---------- Section ---------- */
+
+.section-header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin:22px 3px 13px;
+}
+
+.section-title {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:17px;
+    font-weight:900;
+    letter-spacing:-.3px;
+}
+
+.section-title svg {
+    width:21px;
+    height:21px;
+    color:var(--green);
+}
+
+.section-count {
+    font-size:11px;
+    font-weight:700;
+    color:#6f8e7d;
+    padding:5px 12px;
+    border-radius:30px;
+    background:rgba(255,255,255,.75);
+    border:1px solid rgba(255,255,255,.95);
+    transition:transform .4s var(--ease);
+}
+
+/* ---------- Trending ---------- */
+
+.trending-section {margin-bottom:20px;}
+
+.trending-section.show {
+    animation:fadeUp .6s var(--ease) both;
+}
+
+.trending-window {
+    width:100%;
+    overflow:hidden;
+    position:relative;
+    touch-action:pan-y;
+    cursor:grab;
+    padding:4px 0 9px;
+}
+
+.trending-window.dragging {cursor:grabbing;}
+
+.trending-track {
+    display:flex;
+    width:max-content;
+    gap:14px;
+    will-change:transform;
+}
+
+.trending-item {
+    flex:0 0 150px;
+    width:150px;
+    height:150px;
+    position:relative;
+    border-radius:22px;
+    overflow:hidden;
+    background:#dcebe1;
+    border:1px solid rgba(255,255,255,.9);
+    box-shadow:0 6px 18px rgba(43,92,68,.11);
+    user-select:none;
+    -webkit-user-drag:none;
+    transition:transform .45s var(--ease), box-shadow .45s var(--ease);
+}
+
+.trending-item:hover {
+    transform:translateY(-3px) scale(1.02);
+    box-shadow:0 12px 26px rgba(43,92,68,.16);
+}
+
+.trending-item:active {transform:scale(.96);}
+
+.trending-item img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    pointer-events:none;
+    user-select:none;
+    opacity:0;
+    transition:transform .6s var(--ease), opacity .6s var(--ease);
+}
+
+.trending-item img.loaded {opacity:1;}
+
+.trending-item:hover img {transform:scale(1.06);}
+
+/* ---------- Gallery ---------- */
+
+.gallery {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+}
+
+.post-card {
+    min-width:0;
+    padding:8px;
+    border-radius:22px;
+    background:rgba(255,255,255,.62);
+    backdrop-filter:blur(20px) saturate(160%);
+    -webkit-backdrop-filter:blur(20px) saturate(160%);
+    border:1px solid rgba(255,255,255,.95);
+    box-shadow:0 6px 20px rgba(43,92,68,.055);
+    display:flex;
+    flex-direction:column;
+    cursor:pointer;
+    animation:fadeUp .6s var(--ease) both;
+    transition:transform .45s var(--ease), box-shadow .45s var(--ease);
+}
+
+.post-card:hover {
+    transform:translateY(-4px);
+    box-shadow:0 14px 30px rgba(43,92,68,.12);
+}
+
+.post-card:active {
+    transform:scale(.97);
+    box-shadow:0 3px 12px rgba(43,92,68,.09);
+}
+
+.post-image {
+    width:100%;
+    aspect-ratio:1/1;
+    border-radius:15px;
+    overflow:hidden;
+    background:#e2ece5;
+}
+
+.post-image img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    opacity:0;
+    transition:transform .6s var(--ease), opacity .6s var(--ease);
+}
+
+.post-image img.loaded {opacity:1;}
+
+.post-card:hover .post-image img {transform:scale(1.05);}
+
+.post-name {
+    font-size:13px;
+    font-weight:700;
+    line-height:1.35;
+    padding:9px 4px 4px;
+    overflow:hidden;
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+}
+
+/* ---------- Pages ---------- */
+
+.home-page,
+.category-page {
+    animation:pageIn .5s var(--ease) both;
+}
+
+.home-page.hidden {display:none;}
+
+.detail-page {display:none;}
+
+.detail-page.active {
+    display:block;
+    animation:pageIn .55s var(--ease) both;
+}
+
+/* ---------- Bottom navigation ---------- */
+
+.bottom-nav {
+    position:fixed;
+    z-index:500;
+    bottom:calc(14px + env(safe-area-inset-bottom));
+    left:50%;
+    transform:translate3d(-50%,0,0);
+    width:calc(100% - 28px);
+    max-width:450px;
+    contain:layout paint;
+    animation:navIn .8s var(--ease) .3s both;
+    transition:transform .45s var(--ease), opacity .35s var(--ease-soft);
+}
+
+body.kb-open .bottom-nav {
+    transform:translate3d(-50%,140%,0);
+    opacity:0;
+    pointer-events:none;
+}
+
+.bottom-inner {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:7px;
+    padding:7px;
+    border-radius:50px;
+    background:rgba(255,255,255,.55);
+    border:1px solid rgba(255,255,255,.95);
+    box-shadow:0 10px 35px rgba(42,88,67,.16),
+               inset 0 1px 2px white;
+    backdrop-filter:blur(45px) saturate(190%);
+    -webkit-backdrop-filter:blur(45px) saturate(190%);
+}
+
+.nav-item {
+    flex:1;
+    min-width:0;
+    height:46px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    border:1px solid transparent;
+    border-radius:50px;
+    background:transparent;
+    color:#80948a;
+    font-size:13px;
+    font-weight:700;
+    white-space:nowrap;
+    transition:background .45s var(--ease),
+               color .35s var(--ease-soft),
+               border-color .45s var(--ease),
+               box-shadow .45s var(--ease),
+               transform .3s var(--ease);
+}
+
+.nav-item svg {
+    width:19px;
+    height:19px;
+    flex-shrink:0;
+    transition:transform .45s var(--ease);
+}
+
+.nav-item:hover svg {transform:translateY(-1px) scale(1.08);}
+
+.nav-item:active {transform:scale(.93);}
+
+.nav-item.active {
+    color:#267c59;
+    background:rgba(215,241,226,.85);
+    border-color:rgba(255,255,255,.95);
+    box-shadow:0 3px 12px rgba(49,150,110,.1),
+               inset 0 1px 2px white;
+}
+
+/* ---------- Footer ---------- */
+
+.footer-card {
+    margin-top:35px;
+    padding:18px 15px 26px;
+    border-radius:23px;
+    background:rgba(255,255,255,.6);
+    backdrop-filter:blur(20px) saturate(160%);
+    -webkit-backdrop-filter:blur(20px) saturate(160%);
+    border:1px solid rgba(255,255,255,.95);
+    box-shadow:var(--shadow);
+    text-align:center;
+    animation:fadeUp .7s var(--ease) both;
+}
+
+.footer-brand {
+    font-size:13px;
+    font-weight:800;
+    color:#7a9489;
+    letter-spacing:.2px;
+}
+
+.footer-brand span {color:#8fb0a2;}
+
+.footer-links {
+    margin-top:9px;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-items:center;
+    gap:7px;
+    font-size:10px;
+    font-weight:600;
+    color:#8aa095;
+}
+
+.footer-links a {
+    position:relative;
+    transition:color .3s var(--ease-soft);
+}
+
+.footer-links a::after {
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-2px;
+    width:100%;
+    height:1px;
+    background:currentColor;
+    transform:scaleX(0);
+    transform-origin:right;
+    transition:transform .4s var(--ease);
+}
+
+.footer-links a:hover {color:#5c7d6e;}
+.footer-links a:hover::after {transform:scaleX(1);transform-origin:left;}
+
+.footer-links .separator {color:#c3d4ca;}
+
+.copyright {
+    margin-top:10px;
+    font-size:9px;
+    color:#a6b7ae;
+    letter-spacing:.2px;
+}
+
+/* ---------- Detail ---------- */
+
+.back-button {
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    border:1px solid white;
+    background:rgba(255,255,255,.8);
+    padding:10px 16px;
+    border-radius:40px;
+    color:var(--text);
+    font-weight:700;
+    font-size:13px;
+    margin:18px 0;
+    box-shadow:var(--shadow);
+    transition:transform .35s var(--ease), box-shadow .35s var(--ease), background .35s var(--ease-soft);
+}
+
+.back-button:hover {
+    transform:translateX(-3px);
+    background:rgba(255,255,255,.95);
+}
+
+.back-button:active {transform:scale(.95);}
+
+.back-button svg {
+    width:17px;
+    height:17px;
+    transition:transform .35s var(--ease);
+}
+
+.back-button:hover svg {transform:translateX(-2px);}
+
+.detail-card {
+    padding:12px;
+    border-radius:25px;
+    background:rgba(255,255,255,.82);
+    border:1px solid white;
+    box-shadow:var(--shadow);
+    animation:fadeUp .6s var(--ease) .08s both;
+}
+
+.detail-image {
+    width:100%;
+    aspect-ratio:1/1;
+    object-fit:cover;
+    border-radius:18px;
+    display:block;
+    opacity:0;
+    transition:opacity .7s var(--ease);
+}
+
+.detail-image.loaded {opacity:1;}
+
+.detail-title {
+    font-size:22px;
+    font-weight:900;
+    margin:17px 4px 12px;
+}
+
+/* Prompt box with Show More / Show Less */
+
+.prompt-wrap {
+    position:relative;
+    border-radius:16px;
+    overflow:hidden;
+}
+
+.prompt-content {
+    font-size:14px;
+    line-height:1.8;
+    color:#5d7467;
+    padding:15px;
+    background:#f2f8f3;
+    border:1px solid #e3eee6;
+    border-radius:16px;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+    max-height:150px;
+    overflow:hidden;
+    transition:max-height .7s var(--ease);
+}
+
+.prompt-content.expanded {max-height:4000px;}
+
+.prompt-fade {
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    height:60px;
+    background:linear-gradient(to bottom,rgba(242,248,243,0),#f2f8f3 85%);
+    pointer-events:none;
+    transition:opacity .5s var(--ease-soft);
+}
+
+.prompt-fade.hide {opacity:0;}
+
+.toggle-row {
+    display:none;
+    justify-content:center;
+    margin-top:11px;
+}
+
+.toggle-row.show {
+    display:flex;
+    animation:fadeIn .5s var(--ease) both;
+}
+
+.toggle-btn {
+    position:relative;
+    overflow:hidden;
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    border:1px solid #d5e7dc;
+    background:#ffffff;
+    color:#267c59;
+    padding:9px 18px;
+    border-radius:40px;
+    font-size:12px;
+    font-weight:800;
+    box-shadow:0 4px 14px rgba(43,92,68,.08);
+    transition:transform .35s var(--ease), box-shadow .35s var(--ease), background .35s var(--ease-soft);
+}
+
+.toggle-btn:hover {
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px rgba(43,92,68,.14);
+    background:#f7fbf8;
+}
+
+.toggle-btn:active {transform:scale(.94);}
+
+.toggle-btn svg {
+    width:15px;
+    height:15px;
+    transition:transform .6s var(--ease);
+}
+
+.toggle-btn.open svg {transform:rotate(180deg);}
+
+/* Action buttons */
+
+.action-stack {
+    display:flex;
+    flex-direction:column;
+    gap:11px;
+    margin-top:18px;
+}
+
+.action-btn {
+    position:relative;
+    overflow:hidden;
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:15px 16px;
+    border:none;
+    border-radius:16px;
+    color:#fff;
+    font-size:15px;
+    font-weight:800;
+    letter-spacing:.2px;
+    text-decoration:none;
+    transition:transform .35s var(--ease), box-shadow .35s var(--ease), filter .35s var(--ease-soft);
+    animation:fadeUp .6s var(--ease) both;
+}
+
+.action-btn:nth-child(1) {animation-delay:.15s;}
+.action-btn:nth-child(2) {animation-delay:.25s;}
+.action-btn:nth-child(3) {animation-delay:.35s;}
+
+.action-btn svg {
+    width:20px;
+    height:20px;
+    flex-shrink:0;
+    transition:transform .5s var(--ease);
+}
+
+/* shine sweep on hover */
+.action-btn::after {
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:45%;
+    height:100%;
+    background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.35),rgba(255,255,255,0));
+    transform:translateX(-120%) skewX(-20deg);
+    pointer-events:none;
+}
+
+.action-btn:hover::after {
+    animation:shine .9s var(--ease);
+}
+
+.action-btn:hover {
+    transform:translateY(-3px);
+    filter:brightness(1.05);
+}
+
+.action-btn:hover svg {transform:scale(1.12) rotate(-4deg);}
+
+.action-btn:active {transform:scale(.97);}
+
+.action-btn.black {
+    background:linear-gradient(135deg,#1c1f24,#000);
+    box-shadow:0 8px 20px rgba(0,0,0,.28);
+}
+
+.action-btn.blue {
+    background:linear-gradient(135deg,#4c9cff,#2563eb);
+    box-shadow:0 8px 20px rgba(37,99,235,.3);
+}
+
+.action-btn.pink {
+    background:linear-gradient(135deg,#00b030,#00bc2b);
+    box-shadow:0 8px 20px rgba(0, 110, 48, 0.6392156862745098);
+}
+
+.action-btn.disabled {
+    opacity:.45;
+    pointer-events:none;
+    filter:grayscale(.4);
+}
+
+.action-btn.copied {
+    background:linear-gradient(135deg,#2f9c6c,#1d7a53);
+    box-shadow:0 8px 20px rgba(29,122,83,.3);
+}
+
+.action-btn.copied svg {animation:pulseDot .6s var(--ease);}
+
+/* ---------- Status ---------- */
+
+.status {
+    padding:30px 10px;
+    text-align:center;
+    color:var(--sub);
+    font-size:13px;
+    grid-column:1/-1;
+    animation:fadeIn .6s var(--ease) both;
+}
+
+.error {color:#c66c62;}
+
+/* ---------- Responsive ---------- */
+
+@media(min-width:700px) {
+    .app {max-width:850px;}
+    .navbar {padding:13px 20px;}
+    .gallery {grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;}
+    .post-image {aspect-ratio:1.15/1;}
+    .trending-item {flex-basis:170px;width:170px;height:170px;}
+}
+
+@media(min-width:1100px) {
+    .app {max-width:1150px;}
+    .gallery {grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;}
+    .post-image {aspect-ratio:1.12/1;}
+    .trending-item {flex-basis:190px;width:190px;height:190px;}
+}
+
+@media(prefers-reduced-motion:reduce) {
+    html {scroll-behavior:auto;}
+    *,*::before,*::after {
+        animation-duration:.01ms!important;
+        animation-delay:0ms!important;
+        transition-duration:.01ms!important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header class="navbar">
+
+    <a href="./" class="brand-card">
+
+        <div class="brand-logo">
+            <img
+                src="https://i.postimg.cc/wMJj00DG/PLPLa-Ⴆ-Osman20260920-180512.png"
+                alt="IEV Logo"
+            >
+        </div>
+
+        <div class="brand-name">IEV <span>Prompt</span></div>
+
+    </a>
+
+</header>
+
+<div class="home-page" id="homePage">
+
+    <!-- Telegram above search -->
+
+    <a class="telegram-card" href="https://t.me/imraneditzmods260" target="_blank" rel="noopener">
+
+        <div class="telegram-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m21 3-7.2 18-3.9-7.2L3 10.2 21 3Z"/>
+                <path d="m9.9 13.8 5.1-5.1"/>
+            </svg>
+        </div>
+
+        <div class="telegram-info">
+            <div class="telegram-title">Join Our Telegram</div>
+            <div class="telegram-subtitle">Get updates, prompts and new files</div>
+        </div>
+
+    </a>
+
+    <!-- Search -->
+
+    <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m20 20-4-4"/>
+        </svg>
+
+        <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search prompts & files..."
+            autocomplete="off"
+        >
+    </div>
+
+    <!-- Trending -->
+
+    <section class="trending-section" id="trendingSection" style="display:none">
+
+        <div class="section-header">
+
+            <h2 class="section-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 17 9 12l3 3 8-9"/>
+                    <path d="M15 6h5v5"/>
+                    <path d="M4 21h16"/>
+                </svg>
+                Trending
+            </h2>
+
+            <span class="section-count" id="trendingCount">0</span>
+
+        </div>
+
+        <div class="trending-window" id="trendingWindow">
+            <div class="trending-track" id="trendingTrack"></div>
+        </div>
+
+    </section>
+
+    <!-- All Content -->
+
+    <section>
+
+        <div class="section-header">
+
+            <h2 class="section-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="8" height="8" rx="2"/>
+                    <rect x="13" y="3" width="8" height="8" rx="2"/>
+                    <rect x="3" y="13" width="8" height="8" rx="2"/>
+                    <rect x="13" y="13" width="8" height="8" rx="2"/>
+                </svg>
+                <span id="contentHeading">All Prompt and File</span>
+            </h2>
+
+            <span class="section-count" id="contentCount">0</span>
+
+        </div>
+
+        <main class="gallery" id="galleryHome">
+            <div class="status">Loading content...</div>
+        </main>
+
+    </section>
+
+</div>
+
+<!-- Category -->
+
+<div class="category-page" id="categoryPage" style="display:none">
+
+    <div class="section-header">
+        <h2 class="section-title" id="categoryHeading">AI Prompt</h2>
+        <span class="section-count" id="categoryCount">0</span>
+    </div>
+
+    <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m20 20-4-4"/>
+        </svg>
+
+        <input type="search" id="categorySearch" class="search-input" placeholder="Search..." autocomplete="off">
+    </div>
+
+    <main class="gallery" id="categoryGallery"></main>
+
+</div>
+
+<!-- Detail -->
+
+<div class="detail-page" id="detailPage">
+
+    <button class="back-button" id="backButton">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="m15 18-6-6 6-6"/>
+            <path d="M9 12h12"/>
+        </svg>
+        Back
+    </button>
+
+    <div id="detailContent">
+        <div class="status">Loading post...</div>
+    </div>
+
+</div>
+
+<!-- Footer -->
+
+<footer class="footer-card">
+
+    <div class="footer-brand">IEV <span>Prompt</span></div>
+
+    <div class="footer-links">
+        <a href="https://t.me/Editor_imran_260" target="_blank">Contact</a>
+        <span class="separator">|</span>
+        <a href="https://t.me/Editor_imran_260" target="_blank">Developer</a>
+        <span class="separator">|</span>
+        <a href="https://t.me/imraneditzmods260" target="_blank">Telegram</a>
+    </div>
+
+    <div class="copyright">© 2027 IEV Prompt. All rights reserved.</div>
+
+</footer>
+
+</div>
+
+<!-- Bottom Navigation -->
+
+<nav class="bottom-nav" id="bottomNav">
+
+    <div class="bottom-inner">
+
+        <button class="nav-item active" data-tab="home" onclick="switchTab('home')">
+
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m3 10 9-7 9 7"/>
+                <path d="M5 9v11h14V9"/>
+                <path d="M9 20v-7h6v7"/>
+            </svg>
+
+            Home
+
+        </button>
+
+        <button class="nav-item" data-tab="prompt" onclick="switchTab('prompt')">
+
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="4"/>
+                <path d="M8 10h8M8 14h5"/>
+                <path d="m16 2 1.5 2M8 2 6.5 4"/>
+            </svg>
+
+            AI Prompt
+
+        </button>
+
+        <button class="nav-item" data-tab="file" onclick="switchTab('file')">
+
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h6l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/>
+                <path d="M2 10h20"/>
+            </svg>
+
+            File
+
+        </button>
+
+    </div>
+
+</nav>
+
+<script>
+const DATA_URL =
+"https://raw.githubusercontent.com/editorimran260-lgtm/imran-editz/refs/heads/main/Data.json";
+
+const DEFAULT_TELEGRAM = "https://t.me/imraneditzmods260";
+
+let allPosts = [];
+let currentTab = "home";
+let detailMode = false;
+
+/* ---------- Helpers ---------- */
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    })[char]);
+}
+
+function getId(post) {
+    return String(post.id || "");
+}
+
+function getName(post) {
+    return post.name || post.title || "Untitled";
+}
+
+function getImage(post) {
+    return post.image || post.cover || post.thumbnail || "";
+}
+
+function getType(post) {
+    const value = String(
+        post.type || post.category || post.post_type || "prompt"
+    ).toLowerCase();
+
+    return (
+        value.includes("file") ||
+        value.includes("preset")
+    ) ? "file" : "prompt";
+}
+
+function getPrompt(post) {
+    return post.prompt || post.description || post.content || "";
+}
+
+function getOuo(post) {
+    return post.ouo_link || post.ouo || post.short_link || "";
+}
+
+function getTelegram(post) {
+    return post.telegram || post.telegram_link || DEFAULT_TELEGRAM;
+}
+
+function getTutorial(post) {
+    return post.tutorial || post.tutorial_video || post.video || "";
+}
+
+function isTrending(post) {
+    const v = post.trending;
+    return v === true || String(v).toLowerCase() === "true";
+}
+
+function detailURL(id) {
+    return location.origin + location.pathname +
+        "?id=" + encodeURIComponent(id);
+}
+
+/* Fade an image in once it loads */
+function fadeImage(img) {
+    if (img.complete && img.naturalWidth > 0) {
+        img.classList.add("loaded");
+    } else {
+        img.addEventListener("load", () => img.classList.add("loaded"));
+        img.addEventListener("error", () => img.classList.add("loaded"));
+    }
+}
+
+/* Ripple effect on click */
+function addRipple(event) {
+    const el = event.currentTarget;
+    const rect = el.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    const span = document.createElement("span");
+
+    span.style.cssText =
+        "position:absolute;border-radius:50%;pointer-events:none;" +
+        "background:rgba(255,255,255,.4);transform:scale(0);" +
+        "animation:ripple .7s ease-out forwards;" +
+        "width:" + size + "px;height:" + size + "px;" +
+        "left:" + (event.clientX - rect.left - size / 2) + "px;" +
+        "top:" + (event.clientY - rect.top - size / 2) + "px;";
+
+    el.appendChild(span);
+    setTimeout(() => span.remove(), 750);
+}
+
+document.addEventListener("pointerdown", event => {
+    const host = event.target.closest(
+        ".action-btn, .toggle-btn, .telegram-card, .back-button, .nav-item"
+    );
+    if (host) addRipple({currentTarget: host, clientX: event.clientX, clientY: event.clientY});
+});
+
+/* ---------- Init ---------- */
+
+async function init() {
+    const gallery = document.getElementById("galleryHome");
+
+    try {
+        const response = await fetch(DATA_URL + "?t=" + Date.now(), {
+            cache:"no-store"
+        });
+
+        if (!response.ok) throw new Error("HTTP " + response.status);
+
+        const data = await response.json();
+        const posts = Array.isArray(data) ? data : data.posts;
+
+        if (!Array.isArray(posts)) {
+            throw new Error("Invalid JSON structure");
+        }
+
+        allPosts = posts.filter(post =>
+            post && post.id && getImage(post)
+        );
+
+        renderHome();
+        renderTrending();
+
+        const params = new URLSearchParams(location.search);
+        const postId = params.get("id");
+
+        if (postId) showDetail(postId);
+
+    } catch (error) {
+        console.error("JSON Error:",error);
+
+        gallery.innerHTML =
+            '<div class="status error">Unable to load content. Please try again later.</div>';
+    }
+}
+
+/* ---------- Cards ---------- */
+
+function createCard(post, index) {
+    const id = getId(post);
+    const name = escapeHTML(getName(post));
+    const image = escapeHTML(getImage(post));
+
+    const card = document.createElement("a");
+
+    card.className = "post-card";
+    card.href = "?id=" + encodeURIComponent(id);
+    card.style.animationDelay = Math.min(index, 12) * 45 + "ms";
+
+    card.innerHTML = `
+        <div class="post-image">
+            <img src="${image}" alt="${name}" loading="lazy" decoding="async">
+        </div>
+        <h3 class="post-name">${name}</h3>
+    `;
+
+    fadeImage(card.querySelector("img"));
+
+    card.addEventListener("click",event => {
+        event.preventDefault();
+        openPost(post);
+    });
+
+    return card;
+}
+
+function renderHome() {
+    const query = (
+        currentTab === "home"
+            ? document.getElementById("searchInput").value
+            : document.getElementById("categorySearch").value
+    ).trim().toLowerCase();
+
+    const posts = allPosts.filter(post =>
+        (currentTab === "home" || getType(post) === currentTab) &&
+        getName(post).toLowerCase().includes(query)
+    );
+
+    const gallery = currentTab === "home"
+        ? document.getElementById("galleryHome")
+        : document.getElementById("categoryGallery");
+
+    const count = currentTab === "home"
+        ? document.getElementById("contentCount")
+        : document.getElementById("categoryCount");
+
+    gallery.innerHTML = "";
+    count.textContent = posts.length;
+
+    if (!posts.length) {
+        gallery.innerHTML =
+            '<div class="status">No content found.</div>';
+        return;
+    }
+
+    const fragment = document.createDocumentFragment();
+
+    posts.forEach((post, index) => fragment.appendChild(createCard(post, index)));
+
+    gallery.appendChild(fragment);
+}
+
+/* ---------- Trending ---------- */
+
+let trendAnimation = {
+    offset:0,
+    cycleWidth:0,
+    speed:.65,
+    direction:1,
+    lastTime:0,
+    dragging:false,
+    startX:0,
+    lastX:0,
+    moved:false
+};
+
+let trendFrame = null;
+
+function renderTrending() {
+    const section = document.getElementById("trendingSection");
+    const track = document.getElementById("trendingTrack");
+    const count = document.getElementById("trendingCount");
+
+    // Only posts whose JSON has "trending": true
+    const trending = allPosts
+        .filter(isTrending)
+        .sort((a,b) =>
+            (Number(b.downloads)||0) -
+            (Number(a.downloads)||0)
+        )
+        .slice(0,10);
+
+    if (!trending.length) {
+        section.style.display = "none";
+        return;
+    }
+
+    section.style.display = "block";
+    section.classList.remove("show");
+    void section.offsetWidth;
+    section.classList.add("show");
+
+    count.textContent = trending.length;
+    track.innerHTML = "";
+
+    for (let repeat=0;repeat<3;repeat++) {
+        trending.forEach(post => {
+            const item = document.createElement("a");
+
+            item.className = "trending-item";
+            item.href = "?id=" + encodeURIComponent(getId(post));
+
+            const img = document.createElement("img");
+            img.src = getImage(post);
+            img.alt = "";
+            img.loading = repeat===0 ? "eager" : "lazy";
+            img.draggable = false;
+
+            fadeImage(img);
+
+            item.appendChild(img);
+
+            item.addEventListener("click",event => {
+                event.preventDefault();
+                if (!trendAnimation.moved) openPost(post);
+            });
+
+            track.appendChild(item);
+        });
+    }
+
+    requestAnimationFrame(() => {
+        const first = track.children[0];
+        const last = track.children[trending.length-1];
+
+        if (!first || !last) return;
+
+        trendAnimation.cycleWidth =
+            last.getBoundingClientRect().right -
+            first.getBoundingClientRect().left + 14;
+
+        trendAnimation.offset = 0;
+        startTrending();
+    });
+}
+
+function startTrending() {
+    if (trendFrame) cancelAnimationFrame(trendFrame);
+
+    trendAnimation.lastTime = 0;
+
+    function animate(time) {
+        if (!trendAnimation.lastTime) {
+            trendAnimation.lastTime = time;
+        }
+
+        const delta = Math.min(
+            (time-trendAnimation.lastTime)/16.67,
+            2
+        );
+
+        trendAnimation.lastTime = time;
+
+        if (!trendAnimation.dragging && trendAnimation.cycleWidth>0) {
+            trendAnimation.offset +=
+                trendAnimation.speed *
+                trendAnimation.direction *
+                delta;
+        }
+
+        const width = trendAnimation.cycleWidth;
+
+        if (width>0) {
+            trendAnimation.offset =
+                ((trendAnimation.offset%width)+width)%width;
+        }
+
+        document.getElementById("trendingTrack").style.transform =
+            `translate3d(${-trendAnimation.offset}px,0,0)`;
+
+        trendFrame = requestAnimationFrame(animate);
+    }
+
+    trendFrame = requestAnimationFrame(animate);
+}
+
+/* Trending drag */
+
+const trendWindow = document.getElementById("trendingWindow");
+
+trendWindow.addEventListener("pointerdown",event => {
+    trendAnimation.dragging = true;
+    trendAnimation.moved = false;
+    trendAnimation.startX = event.clientX;
+    trendAnimation.lastX = event.clientX;
+    trendWindow.classList.add("dragging");
+
+    try {
+        trendWindow.setPointerCapture(event.pointerId);
+    } catch(e) {}
+});
+
+trendWindow.addEventListener("pointermove",event => {
+    if (!trendAnimation.dragging) return;
+
+    const dx = event.clientX-trendAnimation.lastX;
+
+    if (Math.abs(event.clientX-trendAnimation.startX)>6) {
+        trendAnimation.moved = true;
+    }
+
+    trendAnimation.offset -= dx;
+    trendAnimation.lastX = event.clientX;
+});
+
+function stopTrendDrag() {
+    trendAnimation.dragging = false;
+    trendWindow.classList.remove("dragging");
+}
+
+trendWindow.addEventListener("pointerup",stopTrendDrag);
+trendWindow.addEventListener("pointercancel",stopTrendDrag);
+trendWindow.addEventListener("lostpointercapture",stopTrendDrag);
+
+/* ---------- Open post ---------- */
+
+function openPost(post) {
+    const ouo = getOuo(post);
+    const destination = detailURL(getId(post));
+
+    if (ouo) {
+        window.location.href = ouo;
+    } else {
+        window.location.href = destination;
+    }
+}
+
+/* ---------- Detail ---------- */
+
+const ICON_COPY = `
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="9" y="9" width="12" height="12" rx="2.5"/>
+    <path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/>
+</svg>`;
+
+const ICON_CHECK = `
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m5 12.5 4.5 4.5L19 7.5"/>
+</svg>`;
+
+const ICON_PLANE = `
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m21 3-7.2 18-3.9-7.2L3 10.2 21 3Z"/>
+    <path d="m9.9 13.8 5.1-5.1"/>
+</svg>`;
+
+const ICON_PLAY = `
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2.5" y="4.5" width="19" height="15" rx="4"/>
+    <path d="m10 9 5 3-5 3z" fill="currentColor"/>
+</svg>`;
+
+const ICON_CHEVRON = `
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"/>
+</svg>`;
+
+function showDetail(id) {
+    const post = allPosts.find(item => getId(item)===id);
+
+    document.getElementById("homePage").classList.add("hidden");
+    document.getElementById("categoryPage").style.display = "none";
+    document.getElementById("detailPage").classList.add("active");
+    document.getElementById("bottomNav").style.display = "none";
+
+    if (!post) {
+        document.getElementById("detailContent").innerHTML =
+            '<div class="status error">Post not found.</div>';
+        return;
+    }
+
+    detailMode = true;
+
+    const image = escapeHTML(getImage(post));
+    const name = escapeHTML(getName(post));
+    const prompt = escapeHTML(getPrompt(post));
+    const tutorial = getTutorial(post);
+    const telegram = escapeHTML(getTelegram(post));
+
+    document.title = getName(post)+" - IEV Prompt";
+
+    document.getElementById("detailContent").innerHTML = `
+        <article class="detail-card">
+
+            <img class="detail-image" src="${image}" alt="${name}">
+
+            <h1 class="detail-title">${name}</h1>
+
+            <div class="prompt-wrap">
+                <div class="prompt-content" id="promptContent">${prompt || "No content available."}</div>
+                <div class="prompt-fade" id="promptFade"></div>
+            </div>
+
+            <div class="toggle-row" id="toggleRow">
+                <button class="toggle-btn" id="toggleBtn">
+                    <span id="toggleText">Show More</span>
+                    ${ICON_CHEVRON}
+                </button>
+            </div>
+
+            <div class="action-stack">
+
+                <button class="action-btn black" id="copyBtn">
+                    ${ICON_COPY}
+                    <span id="copyText">Copy Prompt</span>
+                </button>
+
+                <a class="action-btn blue" href="${telegram}" target="_blank" rel="noopener">
+                    ${ICON_PLANE}
+                    <span>Join Telegram</span>
+                </a>
+
+                <a class="action-btn pink ${tutorial ? "" : "disabled"}"
+                   href="${tutorial ? escapeHTML(tutorial) : "#"}"
+                   target="_blank" rel="noopener"
+                   ${tutorial ? "" : 'aria-disabled="true" tabindex="-1"'}>
+                    ${ICON_PLAY}
+                    <span>Tutorial Video</span>
+                </a>
+
+            </div>
+
+        </article>
+    `;
+
+    const detailImg = document.querySelector(".detail-image");
+    fadeImage(detailImg);
+
+    setupPromptToggle();
+    setupCopy(post);
+
+    window.scrollTo(0,0);
+}
+
+function setupPromptToggle() {
+    const content = document.getElementById("promptContent");
+    const fade = document.getElementById("promptFade");
+    const row = document.getElementById("toggleRow");
+    const btn = document.getElementById("toggleBtn");
+    const text = document.getElementById("toggleText");
+
+    // wait one frame so the layout is measured
+    requestAnimationFrame(() => {
+        const needsToggle = content.scrollHeight > 170;
+
+        if (!needsToggle) {
+            fade.classList.add("hide");
+            return;
+        }
+
+        row.classList.add("show");
+
+        btn.addEventListener("click", () => {
+            const expanded = content.classList.toggle("expanded");
+
+            btn.classList.toggle("open", expanded);
+            text.textContent = expanded ? "Show Less" : "Show More";
+            fade.classList.toggle("hide", expanded);
+        });
+    });
+}
+
+function setupCopy(post) {
+    const btn = document.getElementById("copyBtn");
+    const label = document.getElementById("copyText");
+
+    btn.addEventListener("click", async () => {
+        const text = getPrompt(post);
+
+        try {
+            await navigator.clipboard.writeText(text);
+        } catch(error) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand("copy");
+            textArea.remove();
+        }
+
+        btn.classList.add("copied");
+        btn.querySelector("svg").outerHTML = ICON_CHECK;
+        label.textContent = "Copied Successfully";
+
+        setTimeout(() => {
+            btn.classList.remove("copied");
+            btn.querySelector("svg").outerHTML = ICON_COPY;
+            label.textContent = "Copy Prompt";
+        }, 1800);
+    });
+}
+
+/* ---------- Back ---------- */
+
+document.getElementById("backButton").addEventListener("click",()=>{
+    history.pushState({},"",location.pathname);
+
+    detailMode = false;
+
+    document.getElementById("detailPage").classList.remove("active");
+    document.getElementById("homePage").classList.remove("hidden");
+    document.getElementById("bottomNav").style.display = "";
+
+    document.title = "IEV Prompt";
+    window.scrollTo(0,0);
+});
+
+/* ---------- Tabs ---------- */
+
+function switchTab(tab) {
+    if (detailMode) return;
+
+    currentTab = tab;
+
+    document.querySelectorAll(".nav-item").forEach(button=>{
+        button.classList.toggle("active",button.dataset.tab===tab);
+    });
+
+    const home = document.getElementById("homePage");
+    const category = document.getElementById("categoryPage");
+
+    [home, category].forEach(el => {
+        el.style.animation = "none";
+        void el.offsetWidth;
+        el.style.animation = "";
+    });
+
+    if (tab==="home") {
+        home.style.display = "block";
+        category.style.display = "none";
+
+        document.getElementById("searchInput").value = "";
+        document.getElementById("contentHeading").textContent =
+            "All Prompt and File";
+
+        renderHome();
+        renderTrending();
+
+    } else {
+        home.style.display = "none";
+        category.style.display = "block";
+
+        document.getElementById("categorySearch").value = "";
+
+        document.getElementById("categoryHeading").textContent =
+            tab==="prompt" ? "AI Prompt" : "File";
+
+        renderHome();
+    }
+
+    history.replaceState({},"","?tab="+tab);
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ---------- Search ---------- */
+
+document.getElementById("searchInput").addEventListener("input",()=>{
+    renderHome();
+
+    document.getElementById("trendingSection").style.display =
+        document.getElementById("searchInput").value.trim()
+            ? "none"
+            : (allPosts.some(isTrending) ? "block" : "none");
+});
+
+document.getElementById("categorySearch").addEventListener("input",()=>{
+    renderHome();
+});
+
+/* Hide bottom nav while typing so the keyboard never pushes it up */
+
+document.querySelectorAll(".search-input").forEach(input => {
+    input.addEventListener("focus",() => {
+        document.body.classList.add("kb-open");
+    });
+
+    input.addEventListener("blur",() => {
+        document.body.classList.remove("kb-open");
+    });
+});
+
+/* ---------- Browser navigation ---------- */
+
+window.addEventListener("popstate",()=>{
+    const params = new URLSearchParams(location.search);
+    const id = params.get("id");
+
+    if (id) {
+        showDetail(id);
+    } else {
+        detailMode = false;
+
+        document.getElementById("detailPage").classList.remove("active");
+        document.getElementById("homePage").classList.remove("hidden");
+        document.getElementById("bottomNav").style.display = "";
+
+        const tab = params.get("tab");
+
+        if (tab==="prompt" || tab==="file") {
+            switchTab(tab);
+        } else {
+            switchTab("home");
+        }
+    }
+});
+
+/* ---------- Start ---------- */
+
+init();
+</script>
+
+</body>
+</html>
