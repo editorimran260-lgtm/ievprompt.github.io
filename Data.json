@@ -1,0 +1,25 @@
+{
+  "posts": [
+    {
+      "id": "id00001",
+      "name": "AI Photo Editing Prompt",
+      "image": "https://example.com/image1.jpg",
+      "prompt": "Create a stunning ultra-realistic cinematic portrait using the uploaded reference image. Preserve the original facial identity, facial structure, skin tone and natural features. Use professional lighting, realistic details and high-quality photography.",
+      "ouo_link": "https://ouo.io/your-link-1"
+    },
+    {
+      "id": "id00002",
+      "name": "Cinematic Portrait Prompt",
+      "image": "https://example.com/image2.jpg",
+      "prompt": "Create a cinematic professional portrait with dramatic lighting, realistic skin texture, beautiful background and exceptional image quality. Maintain the original identity and facial features.",
+      "ouo_link": "https://ouo.io/your-link-2"
+    },
+    {
+      "id": "id00003",
+      "name": "Professional Studio Portrait",
+      "image": "https://example.com/image3.jpg",
+      "prompt": "Transform the reference photo into a professional studio portrait. Use soft studio lighting, natural colors, realistic details and a premium photography style.",
+      "ouo_link": "https://ouo.io/your-link-3"
+    }
+  ]
+}
